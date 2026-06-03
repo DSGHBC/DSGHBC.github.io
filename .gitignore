@@ -7,3 +7,5 @@ scripts/
 .ruby-lsp/
 _plugins/
 .claude/
+.reasonix/
+template/
