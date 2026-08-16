@@ -1,6 +1,6 @@
 ---
 layout: post 
-data: 2025-11-21
+date: 2025-11-21
 title: LaTexTesting
 ---
 

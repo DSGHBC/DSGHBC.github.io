@@ -10,7 +10,7 @@ locale: zh_CN
 plugins:
   - jekyll-seo-tag
 
-layout: defalut
+layout: default
 
 permalink: /blog/:year/:month/:day/:title
 
@@ -29,4 +29,4 @@ kramdown:
       start_line: 1
 
 sass:
-  sytle: compressed
+  style: compressed

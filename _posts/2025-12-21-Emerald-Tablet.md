@@ -1,6 +1,6 @@
 ---
 layout: post
-data: 2025-12-21
+date: 2025-12-21
 title: Emerald-Tablet
 ---
 # 翠玉录

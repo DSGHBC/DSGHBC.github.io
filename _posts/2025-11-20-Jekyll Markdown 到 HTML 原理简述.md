@@ -33,7 +33,7 @@ date: 2025-11-20
         </div><!-- /.container -->
         <footer>
             <ul>
-                <li><a href="mailto:tai@foxmail.com">Email</a></li>
+                <li><a href="mailto:tai0@foxmail.com">Email</a></li>
                 <li><a href="https://github.com/dsghbc">GitHub</a></li>
             </ul>
         </footer>

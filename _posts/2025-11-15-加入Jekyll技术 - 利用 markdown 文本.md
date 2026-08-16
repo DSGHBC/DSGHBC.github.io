@@ -1,6 +1,6 @@
 ---
 layout: post
-data: 2025-11-15
+date: 2025-11-15
 title: 加入Jekyll技术 - 利用 markdown 文本 
 ---
 # 使用 jekyll 配置 md 页面
