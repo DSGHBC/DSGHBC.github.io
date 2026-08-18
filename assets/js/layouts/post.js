@@ -5,6 +5,8 @@ function foldLeft() {
 
     var nowFolded = side.classList.toggle('folded');
     btn.classList.toggle('show', nowFolded);
+    btn.setAttribute('aria-expanded', String(!nowFolded));
+    syncDrawerState();
 }
 
 function foldRight() {
@@ -13,6 +15,32 @@ function foldRight() {
 
     var nowFolded = toc.classList.toggle('folded');
     btn.classList.toggle('show', nowFolded);
+    btn.setAttribute('aria-expanded', String(!nowFolded));
+    syncDrawerState();
+}
+
+function syncDrawerState() {
+    var layout = document.getElementById('postLayout');
+    var leftOpen = !document.getElementById('leftSide').classList.contains('folded');
+    var rightOpen = !document.getElementById('rightToc').classList.contains('folded');
+    var drawerOpen = leftOpen || rightOpen;
+    layout.classList.toggle('drawer-open', drawerOpen);
+    document.body.classList.toggle('post-drawer-open', drawerOpen && window.innerWidth <= 1000);
+}
+
+function closeSidebars() {
+    var leftSide = document.getElementById('leftSide');
+    var rightToc = document.getElementById('rightToc');
+    var leftBtn = document.getElementById('leftBtn');
+    var rightBtn = document.getElementById('rightBtn');
+
+    leftSide.classList.add('folded');
+    rightToc.classList.add('folded');
+    leftBtn.classList.add('show');
+    rightBtn.classList.add('show');
+    leftBtn.setAttribute('aria-expanded', 'false');
+    rightBtn.setAttribute('aria-expanded', 'false');
+    syncDrawerState();
 }
 
 /* ── 浮钮拖拽 ─────────────────────────────────── */
@@ -63,31 +91,26 @@ function restoreBtnPosition(btn) {
 
 /* ── 初始状态 ─────────────────────────────────── */
 function initSidebars() {
-    var isMobile = window.innerWidth <= 1000;
     var leftSide  = document.getElementById('leftSide');
     var leftBtn   = document.getElementById('leftBtn');
     var rightToc  = document.getElementById('rightToc');
     var rightBtn  = document.getElementById('rightBtn');
+    var overlay   = document.getElementById('postOverlay');
 
-    if (isMobile) {
-        // 手机端默认全部折叠，浮钮显示
-        leftSide.classList.add('folded');
-        rightToc.classList.add('folded');
-        leftBtn.classList.add('show');
-        rightBtn.classList.add('show');
-    } else {
-        // 桌面端默认全部展开，浮钮隐藏
-        leftSide.classList.remove('folded');
-        rightToc.classList.remove('folded');
-        leftBtn.classList.remove('show');
-        rightBtn.classList.remove('show');
+    // 桌面端与移动端均默认折叠；HTML 中也带有相同状态，避免加载时闪现。
+    leftSide.classList.add('folded');
+    rightToc.classList.add('folded');
+    leftBtn.classList.add('show');
+    rightBtn.classList.add('show');
+    leftBtn.setAttribute('aria-expanded', 'false');
+    rightBtn.setAttribute('aria-expanded', 'false');
+    overlay.addEventListener('click', closeSidebars);
 
-        // 如果文章没有标题（无目录），隐藏右侧
-        var headings = document.querySelectorAll('#content h1, #content h2, #content h3');
-        if (!headings.length) {
-            rightToc.style.display = 'none';
-            rightBtn.style.display = 'none';
-        }
+    // 如果文章没有标题（无目录），隐藏右侧入口。
+    var headings = document.querySelectorAll('#content h1, #content h2, #content h3');
+    if (!headings.length) {
+        rightToc.style.display = 'none';
+        rightBtn.style.display = 'none';
     }
 }
 
@@ -217,10 +240,12 @@ window.addEventListener('DOMContentLoaded', function() {
 
     var leftBtn  = document.getElementById('leftBtn');
     var rightBtn = document.getElementById('rightBtn');
-    makeDraggable(leftBtn);
-    makeDraggable(rightBtn);
-    restoreBtnPosition(leftBtn);
-    restoreBtnPosition(rightBtn);
+    if (window.innerWidth > 1000) {
+        makeDraggable(leftBtn);
+        makeDraggable(rightBtn);
+        restoreBtnPosition(leftBtn);
+        restoreBtnPosition(rightBtn);
+    }
 });
 
 window.addEventListener('scroll', highlightToc, { passive: true });

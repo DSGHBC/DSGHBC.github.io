@@ -15,7 +15,7 @@ blockquote blockquote {
     opacity: 0.85;
 }
 
-/* ── Obsidian Callout 兼容 ─────────────────────── */
+/* ── 扩展提示块 ────────────────────────────────── */
 .callout {
     margin: 1em 0;
     padding: .8em 1.2em;

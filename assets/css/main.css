@@ -3,35 +3,35 @@
    所有颜色集中在此，日间/夜间两套，修改即全局生效
    ================================================================ */
 
-/* ── 日间：纯白 + 天蓝 ────────────────────────── */
+/* ── 日间：纯白 + 清澈蓝 ──────────────────────── */
 :root, [data-theme="light"] {
     /* 页面底色 */
     --bg:              #FFFFFF;
     --surface:         #FFFFFF;
     /* 文字 */
-    --text:            #1E293B;
-    --text-secondary:  #64748B;
+    --text:            #252A30;
+    --text-secondary:  #68727D;
     /* 强调 */
-    --accent:          #3B82F6;
-    --accent-hover:    #60A5FA;
-    --accent-subtle:   rgba(59,130,246,0.06);
+    --accent:          #2F91D1;
+    --accent-hover:    #1476B8;
+    --accent-subtle:   rgba(47,145,209,0.07);
     /* 边框 */
-    --border:          #E5E7EB;
-    --border-light:    #F3F4F6;
+    --border:          #DDE2E5;
+    --border-light:    #EAEDEF;
     /* 代码 */
-    --code-bg:         #F1F5F9;
-    --code-gutter-line: #E2E8F0;
-    --inline-code:     #3B82F6;
+    --code-bg:         #F3F5F6;
+    --code-gutter-line: #DDE2E5;
+    --inline-code:     #2F91D1;
     /* 引用块 */
-    --quote-bg:        #F1F5F9;
-    --quote-border:    #E2E8F0;
+    --quote-bg:        #F4F6F6;
+    --quote-border:    #D5DDE1;
     /* 导航栏 */
     --nav-bg:          #FFFFFF;
-    --nav-text:        #64748B;
-    --nav-active:      #3B82F6;
-    --nav-shadow:      0 1px 0 #E5E7EB;
+    --nav-text:        #68727D;
+    --nav-active:      #2F91D1;
+    --nav-shadow:      0 1px 0 #E2E6E8;
     /* 阴影 */
-    --shadow:          0 1px 3px rgba(0,0,0,0.04);
+    --shadow:          0 1px 3px rgba(37,42,48,0.04);
     /* 特殊色 */
     --red:             #EF4444;
     --green:           #10B981;
@@ -514,40 +514,405 @@ blockquote ol > li::before {
 .site-footer a { color: var(--text-secondary); }
 .site-footer a:hover { color: var(--accent); }
 
-/* ── 博客列表 ──────────────────────────────────── */
+/* ── 首页：信息展示型 ─────────────────────────── */
+.home-page .page-container {
+    max-width: 1100px;
+    padding-top: 82px;
+}
+
+.home-page .page-container > .site-footer {
+    max-width: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    text-align: left;
+}
+
+.home-intro {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.82fr) minmax(360px, 1.18fr);
+    gap: clamp(36px, 5vw, 64px);
+    align-items: center;
+    min-height: 350px;
+    padding: clamp(36px, 5vw, 54px) 0 50px;
+}
+
+.home-identity {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+}
+
+.home-logo {
+    display: block;
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    border-radius: 0;
+}
+
+.home-eyebrow,
+.home-section-label {
+    margin-bottom: 14px;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.home-page .home-eyebrow,
+.home-page .home-section-label {
+    color: var(--accent);
+}
+
+.home-intro h1,
+.home-section h2,
+.home-post-title,
+.home-lead,
+.home-motto,
+.home-now,
+.home-corner-copy {
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+}
+
+.home-intro h1 {
+    margin: 0;
+    font-size: clamp(2.2rem, 4.5vw, 3.7rem);
+    font-weight: 500;
+    line-height: 1.38;
+    letter-spacing: -0.045em;
+}
+
+.home-lead {
+    max-width: 620px;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+    line-height: 1.9;
+}
+
+.home-motto {
+    margin-top: 16px;
+    margin-bottom: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+}
+
+.home-intro-copy {
+    max-width: 560px;
+    padding-top: 8px;
+}
+
+.home-primary-link {
+    display: inline-block;
+    margin-top: 28px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    font-size: 0.92rem;
+}
+
+.home-now {
+    align-self: end;
+    padding-left: 20px;
+    border-left: 2px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+
+.home-now p:last-child {
+    margin: 0;
+    color: var(--text);
+    line-height: 1.9;
+}
+
+.home-section {
+    padding: 52px 0;
+}
+
+.home-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 18px;
+}
+
+.home-section-head h2 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 500;
+}
+
+.home-section-head > a {
+    flex: 0 0 auto;
+    font-size: 0.85rem;
+}
+
+.home-directions {
+    display: block;
+}
+
+.home-directions::before {
+    content: "";
+    display: block;
+    width: 48px;
+    margin-bottom: 36px;
+    border-top: 2px solid var(--accent);
+}
+
+.home-section-intro {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.55fr) minmax(0, 1.45fr);
+    column-gap: clamp(36px, 6vw, 72px);
+    align-items: end;
+    margin-bottom: 34px;
+}
+
+.home-section-intro .home-section-label {
+    grid-column: 1;
+}
+
+.home-section-intro h2 {
+    grid-column: 1;
+    margin: 0;
+    font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+}
+
+.home-section-intro > p:last-child {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    max-width: 420px;
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.9;
+}
+
+.home-direction-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 5vw, 58px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.home-direction-list > li {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+}
+
+.home-direction-list > li::before { content: none; }
+
+.home-direction-index {
+    display: block;
+    margin-bottom: 18px;
+    padding-top: 0;
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.home-direction-list h3 {
+    margin: 0 0 10px;
+    color: var(--text);
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+    font-size: 1.08rem;
+    font-weight: 500;
+}
+
+.home-direction-list h3 a {
+    color: inherit;
+}
+
+.home-direction-list h3 a:hover {
+    color: var(--accent);
+}
+
+.home-direction-list p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.75;
+}
+
+.home-section:not(.home-directions) {
+    margin-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.home-post-list,
+.home-plain-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.home-post-list > li,
+.home-plain-list > li {
+    padding-left: 0;
+}
+
+.home-post-list > li::before,
+.home-plain-list > li::before {
+    content: none;
+}
+
+.home-post-item {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1.2fr) minmax(200px, 0.8fr);
+    gap: 24px;
+    align-items: baseline;
+    padding: 19px 0;
+    border-top: 1px solid var(--border-light);
+}
+
+.home-post-item time,
+.home-post-note {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.home-post-item time {
+    font-variant-numeric: tabular-nums;
+}
+
+.home-post-title {
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 48%, transparent);
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+}
+
+.home-post-title:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+}
+
+.home-post-note {
+    line-height: 1.65;
+}
+
+.home-lower-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(48px, 9vw, 104px);
+}
+
+.home-plain-list > li {
+    margin: 0;
+    padding: 10px 0;
+    border-top: 1px solid var(--border-light);
+}
+
+.home-plain-list a {
+    color: var(--accent);
+}
+
+.home-corner-copy {
+    color: var(--text-secondary);
+    line-height: 1.9;
+}
+
+.home-random-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+/* ── 文章档案 ──────────────────────────────────── */
+.blog-page .page-container {
+    max-width: 1040px;
+    padding-top: 112px;
+}
+
+.blog-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+    column-gap: clamp(48px, 9vw, 112px);
+    align-items: end;
+    padding: 44px 0 68px;
+}
+
+.blog-hero .home-eyebrow {
+    grid-column: 1 / -1;
+}
+
+.blog-hero h1 {
+    margin: 0;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+    font-size: clamp(2rem, 4vw, 3.15rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+}
+
+.blog-hero > p:not(.home-eyebrow) {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.9;
+}
+
+.blog-meta {
+    grid-column: 2;
+    display: flex;
+    gap: 18px;
+    margin-top: 18px;
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+}
+
+.blog-archive {
+    border-top: 1px solid var(--border);
+}
+
+.blog-year {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 32px;
+    padding: 42px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.blog-year > h2 {
+    margin: 3px 0 0;
+    color: var(--accent);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
 .blog-list { list-style: none; padding: 0; margin: 0; }
 
 .blog-list li { margin-bottom: 0; padding-left: 0; }
 .blog-list li::before { content: none; }
 
 .blog-list a {
-    display: block;
-    padding: 18px 0 16px;
-    border-bottom: 1px solid var(--border-light);
-    text-decoration: none;
-    transition: padding 0.15s, background 0.15s;
-}
-
-.blog-list .post-head {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 58px minmax(220px, 0.9fr) minmax(240px, 1.1fr);
+    gap: 22px;
     align-items: baseline;
-    gap: 16px;
-    margin-bottom: 6px;
+    padding: 17px 0;
+    border-top: 1px solid var(--border-light);
+    text-decoration: none;
+    transition: color 0.15s;
 }
 
-.blog-list a:hover { padding-left: 12px; background: var(--accent-subtle); }
+.blog-list a:hover .post-title { color: var(--accent); }
 
 .blog-list .post-title {
     font-size: 1.05rem;
     font-weight: 600;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    overflow: hidden;
+    text-overflow: ellipsis;
     color: var(--text);
     transition: color 0.15s;
 }
-.blog-list a:hover .post-title { color: var(--accent); }
-
-.blog-list .post-date {
+.blog-list time {
     font-size: 0.78rem;
     color: var(--text-secondary);
     white-space: nowrap;
@@ -560,9 +925,93 @@ blockquote ol > li::before {
     font-size: 0.84rem;
     color: var(--text-secondary);
     line-height: 1.6;
-    margin-left: 0;
     transition: color 0.15s;
 }
+
+/* ── 领域与标签 ────────────────────────────────── */
+.taxonomy-page .page-container {
+    max-width: 920px;
+    padding-top: 112px;
+}
+
+.taxonomy-hero {
+    padding: 44px 0 54px;
+}
+
+.taxonomy-hero h1 {
+    margin: 0 0 18px;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+}
+
+.taxonomy-hero > p:last-child,
+.taxonomy-count,
+.taxonomy-empty {
+    color: var(--text-secondary);
+}
+
+.taxonomy-list,
+.tag-groups {
+    border-top: 1px solid var(--border);
+}
+
+.taxonomy-count {
+    margin: 0;
+    padding: 24px 0 8px;
+    font-size: 0.8rem;
+}
+
+.tag-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    padding: 0 0 38px;
+}
+
+.tag-index a {
+    color: var(--text);
+    font-size: 0.88rem;
+}
+
+.tag-index a:hover { color: var(--accent); }
+
+.tag-index span {
+    margin-left: 3px;
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+}
+
+.tag-group {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 28px;
+    padding: 38px 0;
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 76px;
+}
+
+.tag-group h2 {
+    margin: 3px 0 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.tag-group .blog-list a {
+    grid-template-columns: 96px minmax(0, 1fr);
+}
+
+.post-taxonomy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 10px;
+    font-size: 0.78rem;
+}
+
+.post-topic { color: var(--accent); }
+.post-tag { color: var(--text-secondary); }
+.post-tag:hover { color: var(--accent); }
 
 /* ── 移动端 ───────────────────────────────────── */
 @media (max-width: 768px) {
@@ -593,9 +1042,27 @@ blockquote ol > li::before {
     }
 
     /* 博客列表 */
-    .blog-list a { padding: 14px 0; }
+    .blog-page .page-container { padding-top: 80px; }
+    .blog-hero,
+    .blog-year {
+        grid-template-columns: 1fr;
+    }
+    .blog-hero {
+        gap: 22px;
+        padding: 40px 0 48px;
+    }
+    .blog-hero .home-eyebrow,
+    .blog-meta { grid-column: 1; }
+    .blog-hero h1 { font-size: 2rem; }
+    .blog-year { gap: 18px; padding: 32px 0; }
+    .blog-list a {
+        grid-template-columns: 50px minmax(0, 1fr);
+        gap: 12px;
+        padding: 15px 0;
+    }
     .blog-list .post-title { font-size: 0.95rem; }
     .blog-list .post-excerpt {
+        grid-column: 2;
         font-size: 0.8rem;
         /* 移动端最多两行 */
         display: -webkit-box;
@@ -603,11 +1070,11 @@ blockquote ol > li::before {
         -webkit-box-orient: vertical;
         overflow: hidden;
     }
-    .blog-list .post-head {
-        flex-direction: column;
-        gap: 2px;
-        margin-bottom: 4px;
-    }
+
+    .taxonomy-page .page-container { padding-top: 80px; }
+    .taxonomy-hero { padding: 38px 0 42px; }
+    .tag-group { grid-template-columns: 1fr; gap: 14px; }
+    .tag-group .blog-list a { grid-template-columns: 86px minmax(0, 1fr); }
 
     /* 代码块缩小 */
     .highlighter-rouge { font-size: 0.8rem; }
@@ -650,4 +1117,115 @@ blockquote ol > li::before {
 
     /* 滚动条更窄 */
     ::-webkit-scrollbar { width: 4px; height: 4px; }
+
+    .home-page .page-container {
+        padding: 78px 20px 48px;
+    }
+
+    .home-intro,
+    .home-lower-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-intro {
+        gap: 26px;
+        min-height: auto;
+        padding: 34px 0 44px;
+    }
+
+    .home-intro h1 {
+        font-size: 2rem;
+        letter-spacing: -0.02em;
+    }
+
+    .home-identity {
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr);
+        gap: 18px;
+        align-items: center;
+    }
+
+    .home-logo {
+        margin-bottom: 0;
+    }
+
+    .home-identity .home-eyebrow {
+        margin-bottom: 6px;
+    }
+
+    .home-identity .home-motto {
+        margin-top: 8px;
+        font-size: 0.88rem;
+    }
+
+    .home-intro-copy {
+        padding-top: 0;
+    }
+
+    .home-primary-link {
+        margin-top: 20px;
+    }
+
+    .home-now {
+        max-width: 520px;
+    }
+
+    .home-section {
+        padding: 34px 0;
+    }
+
+    .home-directions::before {
+        margin-bottom: 28px;
+    }
+
+    .home-section-intro,
+    .home-direction-list {
+        grid-template-columns: 1fr;
+    }
+
+    .home-section-intro {
+        display: block;
+        margin-bottom: 30px;
+    }
+
+    .home-section-intro h2 {
+        margin-bottom: 14px;
+    }
+
+    .home-direction-list {
+        gap: 0;
+    }
+
+    .home-direction-list > li {
+        display: grid;
+        grid-template-columns: 34px minmax(0, 1fr);
+        gap: 12px;
+        padding: 18px 0;
+        border-top: 1px solid var(--border-light);
+    }
+
+    .home-direction-index {
+        margin-bottom: 0;
+        padding-top: 4px;
+    }
+
+    .home-direction-list h3 {
+        margin-bottom: 5px;
+    }
+
+    .home-post-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding: 17px 0;
+    }
+
+    .home-post-title {
+        margin: 2px 0 4px;
+        font-size: 1rem;
+    }
+
+    .home-page .page-container > .site-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 }

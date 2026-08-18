@@ -1,0 +1,19 @@
+<section class="home-section" aria-labelledby="recent-posts-title">
+  <div class="home-section-head">
+    <div>
+      <p class="home-section-label">最近更新</p>
+      <h2 id="recent-posts-title">最近写下</h2>
+    </div>
+    <a href="{{ '/blog' | relative_url }}">查看全部文章 <span aria-hidden="true">→</span></a>
+  </div>
+  <ol class="home-post-list">
+    {% for post in site.posts limit: 4 %}
+    <li class="home-post-item">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+      <a class="home-post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <span class="home-post-note">{{ post.excerpt | strip_html | strip_newlines | truncate: 48 }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+

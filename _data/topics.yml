@@ -1,0 +1,11 @@
+- id: artificial-intelligence
+  name: 人工智能
+  description: 探索机器如何学习、推理与行动，以及智能系统与人的关系。
+
+- id: computer-graphics
+  name: 计算机图形学
+  description: 关注如何通过计算描述、构造并呈现视觉世界。
+
+- id: computer-vision
+  name: 计算机视觉
+  description: 研究机器如何从图像与现实场景中获取、理解和使用信息。

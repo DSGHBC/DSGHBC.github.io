@@ -1,18 +1,7 @@
 ---
-layout: page
-title: DSGH's Blog
+layout: blog
+title: 文章
+description: "DSGH 的文章档案：人工智能、计算机图形学、计算机视觉，以及学习与实验留下的记录。"
+intro: "人工智能、计算机图形学、计算机视觉与工具实践。"
+body_class: blog-page
 ---
-<h1>{{ page.title }}</h1>
-<ul class="blog-list">
-  {% for post in site.posts %}
-  <li>
-    <a href="{{ post.url }}" title="{{ post.title }}">
-      <span class="post-head">
-        <span class="post-title">{{ post.title }}</span>
-        <span class="post-date">{{ post.date | date: "%Y-%m-%d" }}</span>
-      </span>
-      <span class="post-excerpt">{{ post.excerpt | strip_html | truncate: 150 }}</span>
-    </a>
-  </li>
-  {% endfor %}
-</ul>

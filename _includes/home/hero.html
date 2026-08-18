@@ -1,0 +1,17 @@
+{% assign profile = site.data.profile %}
+<section class="home-intro" aria-labelledby="home-title">
+  <div class="home-identity">
+    <img class="home-logo" src="{{ profile.logo | relative_url }}" alt="{{ profile.name }} 标志">
+    <div>
+      <p class="home-eyebrow">{{ profile.label }}</p>
+      <h1 id="home-title">{{ profile.name }}</h1>
+      <p class="home-motto">{{ profile.motto }}</p>
+    </div>
+  </div>
+  <div class="home-intro-copy">
+    <p class="home-lead">{{ profile.summary }}</p>
+    <p class="home-lead">{{ profile.content_note }}</p>
+    <a class="home-primary-link" href="{{ '/about' | relative_url }}">{{ profile.about_label }} <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+

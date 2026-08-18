@@ -19,10 +19,10 @@
     <div class="post-layout" id="postLayout">
 
         <!-- 左侧文章列表浮窗 -->
-        <aside class="post-sidebar" id="leftSide">
+        <aside class="post-sidebar folded" id="leftSide">
             <div class="sidebar-head">
                 <span>文章</span>
-                <button class="sidebar-close" onclick="foldLeft()" title="收起">
+                <button class="sidebar-close" onclick="foldLeft()" title="收起" aria-label="收起文章列表">
                     <i class="fa fa-times"></i>
                 </button>
             </div>
@@ -39,7 +39,7 @@
         </aside>
 
         <!-- 左侧浮动展开钮（侧栏折叠后出现） -->
-        <button class="float-btn float-btn--left" id="leftBtn" onclick="foldLeft()" title="展开文章列表">
+        <button class="float-btn float-btn--left show" id="leftBtn" onclick="foldLeft()" title="展开文章列表" aria-label="展开文章列表" aria-expanded="false">
             <i class="fa fa-list-ul"></i>
         </button>
 
@@ -53,6 +53,7 @@
                     <span class="post-date">{{ page.date | date: "%Y年%m月%d日" }}</span>
                     <span class="post-time">约 {{ minutes }} 分钟</span>
                 </p>
+                {% include post/taxonomy.html %}
                 <hr>
             </div>
             <div class="post-body" id="content">
@@ -73,20 +74,22 @@
         </main>
 
         <!-- 右侧浮动展开钮（目录折叠后出现） -->
-        <button class="float-btn float-btn--right" id="rightBtn" onclick="foldRight()" title="展开目录">
+        <button class="float-btn float-btn--right show" id="rightBtn" onclick="foldRight()" title="展开目录" aria-label="展开文章目录" aria-expanded="false">
             <i class="fa fa-indent"></i>
         </button>
 
         <!-- 右侧目录浮窗 -->
-        <aside class="post-toc" id="rightToc">
+        <aside class="post-toc folded" id="rightToc">
             <div class="sidebar-head">
                 <span>目录</span>
-                <button class="sidebar-close" onclick="foldRight()" title="收起">
+                <button class="sidebar-close" onclick="foldRight()" title="收起" aria-label="收起文章目录">
                     <i class="fa fa-times"></i>
                 </button>
             </div>
             <ul id="tocList"></ul>
         </aside>
+
+        <button class="post-overlay" id="postOverlay" type="button" aria-label="关闭侧栏"></button>
 
     </div>
 </body>

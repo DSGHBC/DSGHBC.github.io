@@ -1,0 +1,18 @@
+<section class="home-section home-directions" aria-labelledby="directions-title">
+  <div class="home-section-intro">
+    <p class="home-section-label">关注的方向</p>
+    <h2 id="directions-title">关注领域</h2>
+    <p>目前主要关注的技术方向。</p>
+  </div>
+  <ol class="home-direction-list">
+    {% for topic in site.data.topics %}
+    <li>
+      <span class="home-direction-index">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+      <div>
+        <h3><a href="{{ '/topics/' | append: topic.id | append: '/' | relative_url }}">{{ topic.name }}</a></h3>
+        <p>{{ topic.description }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>

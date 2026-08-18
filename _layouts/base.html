@@ -8,13 +8,16 @@
     </script>
     <link rel="stylesheet" type="text/css" href="/assets/css/main.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/blockquote.css">
+    {% if page.layout == "about" %}
+    <link rel="stylesheet" type="text/css" href="{{ '/assets/css/layouts/about.css' | relative_url }}">
+    {% endif %}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     {% include head.html %}
     {% seo %}
 </head>
-<body>
+<body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
     {% include nav.html %}
-    <div class="page-container">
+    <div class="page-container{% if page.layout %} page-container--{{ page.layout }}{% endif %}">
         {{ content }}
         <footer class="site-footer">
             <a href="mailto:tai0@foxmail.com">Email</a>

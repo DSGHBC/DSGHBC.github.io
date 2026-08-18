@@ -1,0 +1,30 @@
+---
+layout: base
+---
+{% assign topic = site.data.topics | where: "id", page.topic | first %}
+<header class="taxonomy-hero">
+  <p class="home-eyebrow">关注领域</p>
+  <h1>{{ topic.name }}</h1>
+  <p>{{ topic.description }}</p>
+</header>
+
+{% assign topic_posts = site.posts | where_exp: "post", "post.topics contains page.topic" %}
+<section class="taxonomy-list" aria-label="{{ topic.name }}文章">
+  {% if topic_posts.size > 0 %}
+    <p class="taxonomy-count">{{ topic_posts.size }} 篇文章</p>
+    <ol class="blog-list">
+      {% for post in topic_posts %}
+      <li>
+        <a href="{{ post.url | relative_url }}">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+          <span class="post-title">{{ post.title }}</span>
+          <span class="post-excerpt">{{ post.excerpt | strip_html | strip_newlines | truncate: 72 }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <p class="taxonomy-empty">这个领域还没有公开文章。</p>
+  {% endif %}
+</section>
+

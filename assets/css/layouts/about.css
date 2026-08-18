@@ -1,0 +1,92 @@
+.page-container--about {
+    max-width: 880px;
+    padding-top: 112px;
+}
+
+.about-layout {
+    margin: 0 auto;
+}
+
+/* 正文保持单栏并自然向下展开 */
+.about-content {
+    max-width: 760px;
+}
+
+.about-content > h1 {
+    margin: 72px 0 28px;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+    font-size: clamp(1.85rem, 3.5vw, 2.35rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+}
+
+.about-content > h1:first-child {
+    margin-top: 0;
+}
+
+.about-content > h2 {
+    margin: 46px 0 20px;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+}
+
+.about-content > h3 {
+    margin-top: 32px;
+    color: var(--text);
+    font-size: 1.05rem;
+}
+
+.about-content > p,
+.about-content > ul,
+.about-content > ol,
+.about-content > blockquote {
+    max-width: 700px;
+}
+
+.about-content > p {
+    line-height: 1.95;
+}
+
+.about-content > ul,
+.about-content > ol {
+    margin: 0 0 30px;
+}
+
+.about-content > ul > li,
+.about-content > ol > li {
+    margin-bottom: 13px;
+}
+
+.about-content li > ul,
+.about-content li > ol {
+    margin-top: 7px;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    line-height: 1.85;
+}
+
+.about-content blockquote {
+    margin: 26px 0;
+}
+
+.about-content > p:last-of-type a {
+    display: inline-block;
+    margin-top: 28px;
+}
+
+@media (max-width: 768px) {
+    .page-container--about {
+        padding: 84px 20px 52px;
+    }
+
+    .about-content > h1 {
+        margin: 58px 0 24px;
+        font-size: 1.8rem;
+    }
+
+    .about-content > h2 {
+        margin: 38px 0 17px;
+        font-size: 1.25rem;
+    }
+}

@@ -1,0 +1,13 @@
+{% if page.topics or page.tags %}
+<div class="post-taxonomy" aria-label="文章分类">
+  {% for topic_id in page.topics %}
+    {% assign topic = site.data.topics | where: "id", topic_id | first %}
+    {% if topic %}
+      <a class="post-topic" href="{{ '/topics/' | append: topic.id | append: '/' | relative_url }}">{{ topic.name }}</a>
+    {% endif %}
+  {% endfor %}
+  {% for tag in page.tags %}
+    <a class="post-tag" href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">#{{ tag }}</a>
+  {% endfor %}
+</div>
+{% endif %}

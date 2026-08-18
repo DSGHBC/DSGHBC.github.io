@@ -49,6 +49,16 @@
 
 .post-body { margin-top: 2em; }
 
+.post-body {
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+    font-size: 1.03rem;
+    line-height: 1.95;
+}
+
+.post-body p {
+    margin-bottom: 1.25em;
+}
+
 /* 目录跳转偏移（避让固定顶栏） */
 .post-body h1,
 .post-body h2,
@@ -272,11 +282,15 @@
     transform: translateX(0) scale(1.1);
 }
 
+.post-overlay {
+    display: none;
+}
+
 /* ── 移动端 — 侧栏默认隐藏，浮钮默认显示 ──────── */
 @media (max-width: 1000px) {
     .post-main {
         width: 100%;
-        padding: 24px 16px 48px;
+        padding: 26px 20px 64px;
     }
 
     .post-header h1 {
@@ -288,6 +302,12 @@
         justify-content: flex-start;
         font-size: 0.8rem;
         gap: 8px;
+    }
+
+    .post-body {
+        margin-top: 1.6em;
+        font-size: 1rem;
+        line-height: 1.9;
     }
 
     /* 正文图 */
@@ -320,10 +340,11 @@
     .post-toc:not(.folded) { transform: translateX(0); }
 
     /* 抽屉打开时加遮罩 */
-    .post-layout::after {
-        content: "";
+    .post-overlay {
+        display: block;
         position: fixed;
         inset: 0;
+        border: 0;
         background: rgba(0,0,0,0.3);
         z-index: 250;
         opacity: 0;
@@ -331,9 +352,18 @@
         transition: opacity 0.25s;
     }
 
+    .post-layout.drawer-open .post-overlay {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
     /* 浮钮 — 跟随 .show 状态 */
     .float-btn {
+        top: auto !important;
+        bottom: 18px;
         width: 32px; height: 32px;
         font-size: 12px;
+        background: color-mix(in srgb, var(--surface) 92%, transparent);
+        backdrop-filter: blur(8px);
     }
 }

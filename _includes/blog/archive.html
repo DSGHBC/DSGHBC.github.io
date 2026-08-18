@@ -1,0 +1,20 @@
+<div class="blog-archive">
+  {% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {% for year in posts_by_year %}
+  <section class="blog-year" aria-labelledby="year-{{ year.name }}">
+    <h2 id="year-{{ year.name }}">{{ year.name }}</h2>
+    <ol class="blog-list">
+      {% for post in year.items %}
+      <li>
+        <a href="{{ post.url | relative_url }}" title="{{ post.title }}">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m-%d" }}</time>
+          <span class="post-title">{{ post.title }}</span>
+          <span class="post-excerpt">{{ post.excerpt | strip_html | strip_newlines | truncate: 72 }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+</div>
+

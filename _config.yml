@@ -3,14 +3,12 @@ email: tai0@foxmail.com
 
 title: DSGH的小窝
 tagline: 个人博客
-description: DSGH 的个人博客，记录编程、数学与思考。
+description: DSGH 的个人博客，关注人工智能、计算机图形学与计算机视觉。
 url: https://dsghbc.github.io
 locale: zh_CN
 
 plugins:
   - jekyll-seo-tag
-
-layout: default
 
 permalink: /blog/:year/:month/:day/:title
 
@@ -30,3 +28,11 @@ kramdown:
 
 sass:
   style: compressed
+
+# 本地写作工具与仓库说明不参与站点输出
+exclude:
+  - template
+  - README.md
+  - .obsidian
+  - .trash
+  - .codex-audit

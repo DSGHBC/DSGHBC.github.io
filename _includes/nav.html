@@ -2,10 +2,9 @@
     <a href="/" class="nav-brand">DSGH</a>
     <div class="nav-right">
         <ul class="nav-links">
-            <li><a href="/" {% if page.url == "/" %}class="active"{% endif %}>Home</a></li>
-            <li><a href="/about" {% if page.url == "/about/" %}class="active"{% endif %}>About</a></li>
-            <li><a href="/link" {% if page.url == "/link/" %}class="active"{% endif %}>Link</a></li>
-            <li><a href="/blog" {% if page.url contains "/blog" %}class="active"{% endif %}>Blog</a></li>
+            <li><a href="/" {% if page.url == "/" %}class="active"{% endif %}>首页</a></li>
+            <li><a href="/blog" {% if page.url contains "/blog" or page.url contains "/topics/" or page.url contains "/tags/" %}class="active"{% endif %}>文章</a></li>
+            <li><a href="/about" {% if page.url == "/about/" %}class="active"{% endif %}>关于</a></li>
         </ul>
         <button class="theme-toggle" id="themeToggle" title="切换日间/夜间模式" aria-label="切换主题">
             <i class="fa fa-moon-o" id="themeIcon" aria-hidden="true"></i>
