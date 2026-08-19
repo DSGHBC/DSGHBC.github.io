@@ -1,19 +1,19 @@
 /* ================================================================
-   代码高亮 — 无边框设计，颜色跟随主题
+   代码高亮 — Jekyll / Rouge 构建期高亮
    ================================================================ */
 
 /* ── 外层容器 ──────────────────────────────────── */
 .highlighter-rouge {
     position: relative;
     margin: 1.5em 0;
-    border-radius: 8px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
     overflow: hidden;
     font-family: "JetBrains Mono", "Cascadia Code", "Fira Code",
                  ui-monospace, Consolas, monospace;
     font-size: 0.875rem;
     line-height: 1.65;
     background: var(--code-bg);
-    border: none;
 }
 
 /* ── 代码头部 ─────────────────────────────────── */
@@ -21,7 +21,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 4px 12px;
+    min-height: 34px;
+    padding: 0 12px;
     background: transparent;
     border-bottom: 1px solid var(--border);
     user-select: none;
@@ -41,24 +42,34 @@
     color: var(--text-secondary);
     background: none;
     border: none;
-    padding: 2px 4px;
+    min-width: 44px;
+    min-height: 28px;
+    padding: 2px 6px;
     cursor: pointer;
     font-family: system-ui, sans-serif;
-    transition: color 0.15s;
     line-height: 1.6;
 }
 
-.copy-btn:hover { color: var(--accent); }
 .copy-btn.copied { color: var(--green); }
+.copy-btn:focus-visible {
+    color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-radius: 3px;
+}
 
 /* ── Rouge 表格 ────────────────────────────────── */
 .highlight {
     background: transparent;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
 }
 
 .highlight .rouge-table {
     border-collapse: collapse;
-    width: 100%;
+    width: max-content;
+    min-width: 100%;
     margin: 0;
 }
 
@@ -93,14 +104,16 @@
 .highlight .rouge-code pre {
     padding: 8px 16px;
     color: var(--text);
-    overflow-x: auto;
+    overflow: visible;
     line-height: 1.65;
 }
 
 .highlight > pre {
     padding: 10px 16px;
     color: var(--text);
-    overflow-x: auto;
+    width: max-content;
+    min-width: 100%;
+    overflow: visible;
     line-height: 1.65;
 }
 
@@ -108,14 +121,15 @@
    Token 颜色 — 引用 main.css 的 --tk-* 变量
    ================================================================ */
 
-/* 关键字 */    .highlight .k, .highlight .kr, .highlight .kv,
+/* 关键字 */    .highlight .k, .highlight .kp, .highlight .kr, .highlight .kv,
                 .highlight .kd, .highlight .kn
                     { color: var(--tk-keyword); font-weight: 600; }
 
-/* 类型 */      .highlight .kt, .highlight .nc, .highlight .nn
+/* 类型与命名空间 */ .highlight .kt, .highlight .nc, .highlight .nn,
+                .highlight .ne
                     { color: var(--tk-type); }
 
-/* 常量 */      .highlight .kc, .highlight .no
+/* 常量 */      .highlight .kc, .highlight .no, .highlight .bp
                     { color: var(--tk-constant); font-weight: 600; }
 
 /* 字符串 */    .highlight .s, .highlight .sa, .highlight .sb, .highlight .sc,
@@ -131,10 +145,10 @@
                 .highlight .c1, .highlight .cs
                     { color: var(--tk-comment); font-style: italic; }
 
-/* 函数名 */    .highlight .nf, .highlight .fm
+/* 函数与装饰器 */ .highlight .nf, .highlight .fm, .highlight .nd
                     { color: var(--tk-function); }
 
-/* 内置 */      .highlight .nb
+/* 内置与属性 */ .highlight .nb, .highlight .na
                     { color: var(--tk-builtin); }
 
 /* 预处理器 */  .highlight .cp, .highlight .cpf
@@ -143,9 +157,9 @@
 /* 运算符 */    .highlight .o, .highlight .ow
                     { color: var(--tk-operator); }
 
-/* 标识符 */    .highlight .n, .highlight .nv, .highlight .vc,
+/* 标识符 */    .highlight .n, .highlight .ni, .highlight .nv, .highlight .vc,
                 .highlight .vg, .highlight .vi, .highlight .vm, .highlight .ld,
-                .highlight .na
+                .highlight .nx, .highlight .py
                     { color: var(--text); }
 
 /* 标签 */      .highlight .nt
@@ -160,6 +174,13 @@
                     { background: var(--tk-diff-add-bg); color: var(--green); }
                 .highlight .gd
                     { background: var(--tk-diff-del-bg); color: var(--red); }
+
+/* 文档与正则 */ .highlight .sr, .highlight .si
+                    { color: var(--tk-string); }
+                .highlight .gh, .highlight .gu
+                    { color: var(--tk-type); font-weight: 600; }
+                .highlight .w
+                    { color: var(--text-secondary); }
 
 /* ── 行内代码 ──────────────────────────────────── */
 :not(.highlight) > code {
@@ -177,4 +198,21 @@
     color: inherit;
     padding: 0;
     border-radius: 0;
+}
+
+@media (max-width: 768px) {
+    .highlighter-rouge {
+        margin: 1.25em -4px;
+        font-size: 0.82rem;
+        line-height: 1.6;
+    }
+
+    .highlight .rouge-gutter pre {
+        padding-inline: 8px 6px;
+    }
+
+    .highlight .rouge-code pre,
+    .highlight > pre {
+        padding-inline: 12px;
+    }
 }

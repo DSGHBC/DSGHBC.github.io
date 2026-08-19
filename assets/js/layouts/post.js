@@ -6,6 +6,7 @@ function foldLeft() {
     var nowFolded = side.classList.toggle('folded');
     btn.classList.toggle('show', nowFolded);
     btn.setAttribute('aria-expanded', String(!nowFolded));
+    saveSidebarState('post-left-open', !nowFolded);
     syncDrawerState();
 }
 
@@ -16,7 +17,24 @@ function foldRight() {
     var nowFolded = toc.classList.toggle('folded');
     btn.classList.toggle('show', nowFolded);
     btn.setAttribute('aria-expanded', String(!nowFolded));
+    saveSidebarState('post-right-open', !nowFolded);
     syncDrawerState();
+}
+
+function saveSidebarState(key, isOpen) {
+    try {
+        localStorage.setItem(key, String(isOpen));
+    } catch (error) {
+        // 隐私模式或存储被禁用时，侧栏仍可在当前页面正常使用。
+    }
+}
+
+function readSidebarState(key) {
+    try {
+        return localStorage.getItem(key) === 'true';
+    } catch (error) {
+        return false;
+    }
 }
 
 function syncDrawerState() {
@@ -40,6 +58,8 @@ function closeSidebars() {
     rightBtn.classList.add('show');
     leftBtn.setAttribute('aria-expanded', 'false');
     rightBtn.setAttribute('aria-expanded', 'false');
+    saveSidebarState('post-left-open', false);
+    saveSidebarState('post-right-open', false);
     syncDrawerState();
 }
 
@@ -97,13 +117,15 @@ function initSidebars() {
     var rightBtn  = document.getElementById('rightBtn');
     var overlay   = document.getElementById('postOverlay');
 
-    // 桌面端与移动端均默认折叠；HTML 中也带有相同状态，避免加载时闪现。
-    leftSide.classList.add('folded');
-    rightToc.classList.add('folded');
-    leftBtn.classList.add('show');
-    rightBtn.classList.add('show');
-    leftBtn.setAttribute('aria-expanded', 'false');
-    rightBtn.setAttribute('aria-expanded', 'false');
+    var leftOpen = readSidebarState('post-left-open');
+    var rightOpen = readSidebarState('post-right-open');
+
+    leftSide.classList.toggle('folded', !leftOpen);
+    rightToc.classList.toggle('folded', !rightOpen);
+    leftBtn.classList.toggle('show', !leftOpen);
+    rightBtn.classList.toggle('show', !rightOpen);
+    leftBtn.setAttribute('aria-expanded', String(leftOpen));
+    rightBtn.setAttribute('aria-expanded', String(rightOpen));
     overlay.addEventListener('click', closeSidebars);
 
     // 如果文章没有标题（无目录），隐藏右侧入口。
@@ -112,6 +134,8 @@ function initSidebars() {
         rightToc.style.display = 'none';
         rightBtn.style.display = 'none';
     }
+
+    syncDrawerState();
 }
 
 /* ── 目录生成 ─────────────────────────────────── */
@@ -167,74 +191,9 @@ function highlightToc() {
     }
 }
 
-/* ── 代码块初始化 ─────────────────────────────── */
-function initCodeBlocks() {
-    var langNames = {
-        'c':'C','cpp':'C++','c++':'C++','python':'Python','py':'Python',
-        'matlab':'MATLAB','m':'MATLAB','javascript':'JavaScript','js':'JavaScript',
-        'typescript':'TypeScript','ts':'TypeScript','bash':'Bash','shell':'Shell',
-        'sh':'Shell','powershell':'PowerShell','ps1':'PowerShell','html':'HTML',
-        'css':'CSS','json':'JSON','yaml':'YAML','sql':'SQL',
-    };
-
-    document.querySelectorAll('div.highlighter-rouge').forEach(function(block) {
-        var langClass = [].slice.call(block.classList).find(function(c) {
-            return c.indexOf('language-') === 0;
-        });
-        var langKey = langClass ? langClass.replace('language-', '').toLowerCase() : '';
-        var displayName = langNames[langKey] || (langKey ? langKey.toUpperCase() : '');
-
-        var header = document.createElement('div');
-        header.className = 'code-header';
-
-        var langSpan = document.createElement('span');
-        langSpan.className = 'code-lang';
-        langSpan.textContent = displayName;
-
-        var copyBtn = document.createElement('button');
-        copyBtn.className = 'copy-btn';
-        copyBtn.textContent = '复制';
-        copyBtn.addEventListener('click', function() {
-            var codeEl = block.querySelector('td.rouge-code pre')
-                      || block.querySelector('.highlight > pre');
-            var text = codeEl ? codeEl.textContent : '';
-            copyToClipboard(text, copyBtn);
-        });
-
-        header.appendChild(langSpan);
-        header.appendChild(copyBtn);
-        block.insertBefore(header, block.firstChild);
-    });
-}
-
-function copyToClipboard(text, btn) {
-    function onSuccess() {
-        btn.textContent = '已复制';
-        btn.classList.add('copied');
-        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
-    }
-
-    if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(onSuccess).catch(fallback);
-    } else {
-        fallback();
-    }
-
-    function fallback() {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0';
-        document.body.appendChild(ta);
-        ta.focus(); ta.select();
-        try { document.execCommand('copy') ? onSuccess() : null; } catch(e) {}
-        document.body.removeChild(ta);
-    }
-}
-
 /* ── 启动 ─────────────────────────────────────── */
 window.addEventListener('DOMContentLoaded', function() {
     initSidebars();
-    initCodeBlocks();
     buildToc();
     highlightToc();
 

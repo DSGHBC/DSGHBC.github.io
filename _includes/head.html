@@ -1,34 +1,8 @@
-<!-- 
-主要是三个内容的样式的设计
-
-1. 代码的显示样式
-2. 数学公式的渲染
-3. 流程图的渲染
-
--->
-
-<!-- 代码字体：JetBrains Mono -->
+<!-- 技术内容：代码高亮、数学公式与图表 -->
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/index.min.css" rel="stylesheet">
-<!-- 代码 -->
-<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css"> -->
 <link rel="stylesheet" href="/assets/css/code-light.css">
-<!-- <link rel="stylesheet" href="/assets/css/syntax.css"> -->
-
-<!-- MathJax 3 数学公式 -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {
-    delimiters: [
-      {left: '$$', right: '$$', display: true},
-      {left: '$', right: '$', display: false},
-      {left: '\\(', right: '\\)', display: false},
-      {left: '\\[', right: '\\]', display: true}
-    ]
-  });">
-  </script>
-
-<!-- mermaid 流程图 -->
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true });
-</script>
+<link rel="stylesheet" href="/assets/css/content.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/auto-render.min.js"></script>
+<script defer src="/assets/js/content.js"></script>

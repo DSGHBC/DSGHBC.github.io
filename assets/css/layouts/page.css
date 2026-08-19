@@ -103,17 +103,29 @@
 .post-toc {
     position: fixed;
     top: 52px;
+    display: flex;
+    flex-direction: column;
     width: 240px;
     padding: 20px 16px;
-    overflow-y: auto;
+    overflow: hidden;
     z-index: 200;
-    background: var(--surface);
-    box-shadow: var(--shadow);
+    background: var(--sidebar-bg);
     transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-.post-sidebar { left: 0; height: calc(100vh - 52px); }
-.post-toc     { right: 0; max-height: calc(100vh - 52px - 40px); }
+.post-sidebar {
+    left: 0;
+    height: calc(100vh - 52px);
+    border-right: 1px solid var(--sidebar-edge);
+    box-shadow: 10px 0 26px -18px var(--sidebar-shadow);
+}
+
+.post-toc {
+    right: 0;
+    height: calc(100vh - 52px);
+    border-left: 1px solid var(--sidebar-edge);
+    box-shadow: -10px 0 26px -18px var(--sidebar-shadow);
+}
 
 /* 折叠状态 */
 .post-sidebar.folded { transform: translateX(-100%); }
@@ -121,6 +133,7 @@
 
 /* ── 侧栏头部 ─────────────────────────────────── */
 .sidebar-head {
+    flex: 0 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -132,6 +145,7 @@
     letter-spacing: 1.5px;
     text-transform: uppercase;
     color: var(--text-secondary);
+    background: var(--sidebar-bg);
 }
 
 .sidebar-close {
@@ -155,7 +169,14 @@
 }
 
 /* ── 文章列表项 ───────────────────────────────── */
-.post-list { list-style: none; padding: 0; margin: 0; }
+.post-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
 .post-list > li { padding-left: 0; }
 .post-list > li::before { content: none; }
 
@@ -193,7 +214,14 @@
 .post-item.active .item-title { color: var(--accent); font-weight: 600; }
 
 /* ── 目录列表 ─────────────────────────────────── */
-.post-toc ul { list-style: none; padding: 0; margin: 0; }
+.post-toc ul {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
 
 .post-toc li {
     font-size: 0.78rem;
@@ -312,6 +340,7 @@
 
     /* 正文图 */
     .post-body img {
+        width: auto;
         max-width: 100%;
         height: auto;
         margin: 0 auto;

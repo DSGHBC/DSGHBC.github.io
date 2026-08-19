@@ -30,6 +30,10 @@
     --nav-text:        #68727D;
     --nav-active:      #2F91D1;
     --nav-shadow:      0 1px 0 #E2E6E8;
+    /* 文章侧栏 */
+    --sidebar-bg:      #F9FBFC;
+    --sidebar-edge:    rgba(47,145,209,0.20);
+    --sidebar-shadow:  rgba(37,42,48,0.14);
     /* 阴影 */
     --shadow:          0 1px 3px rgba(37,42,48,0.04);
     /* 特殊色 */
@@ -42,7 +46,7 @@
     --tk-type:         #0891B2;
     --tk-string:       #059669;
     --tk-number:       #7C3AED;
-    --tk-comment:      #94A3B8;
+    --tk-comment:      #64748B;
     --tk-function:     #2563EB;
     --tk-builtin:      #0D9488;
     --tk-preproc:      #7C3AED;
@@ -74,6 +78,9 @@
     --nav-text:        #a9b1d6;
     --nav-active:      #7aa2f7;
     --nav-shadow:      0 1px 0 #1b1b2f;
+    --sidebar-bg:      #202436;
+    --sidebar-edge:    rgba(122,162,247,0.24);
+    --sidebar-shadow:  rgba(0,0,0,0.38);
     --shadow:          0 1px 3px rgba(0,0,0,0.3);
     --red:             #f7768e;
     --green:           #9ece6a;
@@ -84,7 +91,7 @@
     --tk-type:         #2AC3DE;
     --tk-string:       #9ece6a;
     --tk-number:       #bb9af7;
-    --tk-comment:      #565f89;
+    --tk-comment:      #7A84AD;
     --tk-function:     #7aa2f7;
     --tk-builtin:      #73DACA;
     --tk-preproc:      #bb9af7;
@@ -140,38 +147,55 @@ html { -webkit-font-smoothing: antialiased; }
 
 ::-webkit-scrollbar-corner { background: transparent; }
 
-/* 内联滚动区：侧栏 / 目录 / 代码块 */
-.post-sidebar,
-.post-toc,
+/* 内联滚动区：侧栏内容 / 目录内容 / 代码块 */
+.post-list,
+.post-toc ul,
 .highlight {
     scrollbar-width: thin;
-    scrollbar-color: var(--text-secondary) transparent;
+    scrollbar-color: var(--accent) transparent;
 }
 
-.post-sidebar::-webkit-scrollbar,
-.post-toc::-webkit-scrollbar,
+.post-list::-webkit-scrollbar,
+.post-toc ul::-webkit-scrollbar,
 .highlight::-webkit-scrollbar {
     width: 5px;
     height: 5px;
 }
 
-.post-sidebar::-webkit-scrollbar-track,
-.post-toc::-webkit-scrollbar-track,
+.post-list::-webkit-scrollbar-track,
+.post-toc ul::-webkit-scrollbar-track,
 .highlight::-webkit-scrollbar-track {
     background: transparent;
 }
 
-.post-sidebar::-webkit-scrollbar-thumb,
-.post-toc::-webkit-scrollbar-thumb,
+.post-list::-webkit-scrollbar-thumb,
+.post-toc ul::-webkit-scrollbar-thumb,
 .highlight::-webkit-scrollbar-thumb {
-    background: var(--text-secondary);
+    background: var(--accent);
     border-radius: 3px;
 }
 
-.post-sidebar::-webkit-scrollbar-thumb:hover,
-.post-toc::-webkit-scrollbar-thumb:hover,
-.highlight::-webkit-scrollbar-thumb:hover {
+.post-list::-webkit-scrollbar-thumb:hover,
+.post-toc ul::-webkit-scrollbar-thumb:hover {
     background: var(--accent);
+}
+
+.post-list::-webkit-scrollbar-button,
+.post-toc ul::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+/* 左侧文章列表保留滚动能力，但不显示滚动条。 */
+.post-list {
+    scrollbar-width: none;
+}
+
+.post-list::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
 }
 
 /* Firefox 全局 */
@@ -207,11 +231,22 @@ body {
 }
 
 .nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-weight: 700;
     font-size: 1rem;
     color: var(--text);
     text-decoration: none;
     letter-spacing: 0.5px;
+}
+
+.nav-brand-logo {
+    display: block;
+    width: 28px;
+    height: 30px;
+    flex: 0 0 auto;
+    object-fit: contain;
 }
 
 .nav-right {
@@ -398,15 +433,6 @@ hr {
 
 img { max-width: 100%; height: auto; border-radius: 4px; }
 
-blockquote {
-    border-left: 3px solid var(--accent);
-    margin: 1em 0;
-    padding: 0.5em 1em 0.5em 1.2em;
-    color: var(--text-secondary);
-    background: var(--accent-subtle);
-    border-radius: 0 4px 4px 0;
-}
-
 /* ── 表格 ─────────────────────────────────────── */
 table {
     width: 100%;
@@ -435,7 +461,7 @@ td {
 
 tr:last-child td { border-bottom: none; }
 
-tbody tr:hover { background: var(--accent-subtle); }
+table:not(.rouge-table) tbody tr:hover { background: var(--accent-subtle); }
 
 /* ── 键盘按键 ────────────────────────────────── */
 kbd {
@@ -1030,7 +1056,9 @@ blockquote ol > li::before {
     }
     .nav-brand {
         font-size: 0.95rem;
+        gap: 6px;
     }
+    .nav-brand-logo { width: 25px; height: 27px; }
     .nav-links { gap: 0; }
     .nav-links a {
         padding: 6px 8px;
@@ -1083,7 +1111,7 @@ blockquote ol > li::before {
     .code-header { padding: 3px 10px; }
 
     /* 表格横向滚动 */
-    table {
+    table:not(.rouge-table) {
         display: block;
         overflow-x: auto;
         white-space: nowrap;

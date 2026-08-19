@@ -63,13 +63,15 @@ int main(){
 # Latex 测试
 
 $$
-这是块级公式\\
-f(x)=2x-1\\
-g(x)=\frac{2-f(x)}{3}\\
-h(x) \le a\\
+\begin{aligned}
+\text{这是块级公式}\qquad & \\
+f(x) &= 2x-1 \\
+g(x) &= \frac{2-f(x)}{3} \\
+h(x) &\le a
+\end{aligned}
 $$
 
-那么$I(x)=\frac{U}{R}*\dot{x}$就是行内公式。
+那么 $I(x)=\frac{U}{R}\cdot\dot{x}$ 就是行内公式。
 
 # mermaid 测试
 
