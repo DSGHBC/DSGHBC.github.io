@@ -1,0 +1,85 @@
+/* 技术文章中的通用内容组件 */
+
+/* 数学公式 */
+.katex-display {
+    max-width: 100%;
+    margin: 1.5em 0;
+    padding: 0.2em 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.katex-display > .katex {
+    min-width: max-content;
+    color: inherit;
+}
+
+/* Mermaid 图表 */
+.mermaid {
+    max-width: 100%;
+    margin: 1.8em 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    color: var(--text);
+    text-align: center;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.mermaid svg {
+    display: block;
+    max-width: none;
+    height: auto;
+    margin: 0 auto;
+}
+
+.mermaid .error-icon,
+.mermaid .error-text {
+    color: var(--red);
+    fill: var(--red);
+}
+
+/* 折叠内容 */
+.details {
+    margin: 1.5em 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--code-bg);
+}
+
+.details summary {
+    padding: 12px 16px;
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+}
+
+.details[open] summary {
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.details-content {
+    padding: 16px;
+    color: var(--text);
+    background: var(--surface);
+}
+
+.details-content > :first-child { margin-top: 0; }
+.details-content > :last-child { margin-bottom: 0; }
+
+@media (max-width: 768px) {
+    .katex-display,
+    .mermaid {
+        margin: 1.25em 0;
+    }
+
+    .details summary,
+    .details-content {
+        padding: 12px;
+    }
+}
