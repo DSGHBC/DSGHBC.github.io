@@ -11,9 +11,9 @@
     <li class="home-post-item">
       <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
       <a class="home-post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      <span class="home-post-note">{{ post.excerpt | strip_html | strip_newlines | truncate: 48 }}</span>
+      {% assign post_summary = post.description | default: post.excerpt %}
+      <span class="home-post-note">{{ post_summary | strip_html | strip_newlines | truncate: 48 }}</span>
     </li>
     {% endfor %}
   </ol>
 </section>
-

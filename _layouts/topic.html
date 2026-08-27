@@ -18,7 +18,8 @@ layout: base
         <a href="{{ post.url | relative_url }}">
           <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
           <span class="post-title">{{ post.title }}</span>
-          <span class="post-excerpt">{{ post.excerpt | strip_html | strip_newlines | truncate: 72 }}</span>
+          {% assign post_summary = post.description | default: post.excerpt %}
+          <span class="post-excerpt">{{ post_summary | strip_html | strip_newlines | truncate: 72 }}</span>
         </a>
       </li>
       {% endfor %}
@@ -27,4 +28,3 @@ layout: base
     <p class="taxonomy-empty">这个领域还没有公开文章。</p>
   {% endif %}
 </section>
-
