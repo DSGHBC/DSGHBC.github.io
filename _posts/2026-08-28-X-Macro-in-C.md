@@ -12,7 +12,11 @@ tags:
 # 1 介绍
 
 表驱动宏指的是我们维护一个宏表, 然后我们可以利用宏表来批量的生成代码.
-代码
+
+{% capture code %}
+<script src="https://gist.github.com/DSGHBC/1a6d0ec19ea7103623fa9dcd776d862d.js"></script>
+{% endcapture %}
+{% include details.html summary="完整代码" content=code %}
 # 2 例子
 
 ## 2.1 宏表
@@ -170,6 +174,3 @@ int main(void){
 本质在于利用了一个宏来生成大量的结构相似的代码, 我们可以理解宏表为一个**结构体**保存了会改变的信息, 而 X 宏则是我们需要生成的**代码片段**.
 
 也就是把宏表当作**变量**, 把 X 宏当作**语句**在编译期写了代码.
-# 4 代码
-
-<script src="https://gist.github.com/DSGHBC/1a6d0ec19ea7103623fa9dcd776d862d.js"></script>
