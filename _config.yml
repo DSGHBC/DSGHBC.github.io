@@ -6,6 +6,7 @@ tagline: 个人博客
 description: DSGH 的个人博客，关注人工智能、计算机图形学与计算机视觉。
 url: https://dsghbc.github.io
 locale: zh_CN
+timezone: Asia/Shanghai
 
 plugins:
   - jekyll-seo-tag
