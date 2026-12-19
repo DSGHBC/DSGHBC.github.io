@@ -8,3 +8,5 @@
 .ruby-lsp/
 
 _site/
+_tools/node_modules/
+_build/

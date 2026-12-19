@@ -1,0 +1,69 @@
+.listing {
+ --mono:"Cascadia Code","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ --surface:#061425;--bar:#102641;--rule:#304965;--base:#e1eafa;--muted:#96abc4;
+ --keyword:#d6afff;--type:#70e1df;--function:#9bc9ff;--string:#b3e6a3;
+ --number:#ffbc86;--macro:#ffda85;--operator:#ff9caf;--punct:#aec3df;
+ --hover:#112943;--mark:#1d3856;--selected:#365785;
+}
+[data-theme=light] .listing {
+ --surface:#f4f4ed;--bar:#e3e8e8;--rule:#bacaca;--base:#17283c;--muted:#536779;
+ --keyword:#722b86;--type:#006467;--function:#124da2;--string:#326321;
+ --number:#9c3a18;--macro:#8c4c00;--operator:#a62445;--punct:#485b73;
+ --hover:#e8edea;--mark:#ffebba;--selected:#bbdafe;
+}
+.listing {
+ margin:1.5em 0 2em;max-width:100%;min-width:0;overflow:hidden;
+ color:var(--base);background:var(--surface);border:1px solid var(--rule);border-radius:9px;
+}
+.listing figcaption {display:flex;align-items:center;gap:14px;padding:4px 12px 4px 20px;min-height:48px;background:var(--bar);border-bottom:1px solid var(--rule);font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}
+.listing button {border:0;cursor:pointer;background:transparent;font:inherit}
+.listing b {font-weight:600;letter-spacing:.03em}
+.listing .total {font-size:13px;color:var(--muted)}
+.listing figcaption button {display:inline-flex;align-items:center;gap:6px;padding:8px;color:var(--muted);border-radius:4px}
+.listing .soft-wrap {margin-left:auto}
+.listing figcaption button:hover,.listing .soft-wrap[aria-pressed=true] {background:var(--mark);color:var(--base)}
+.listing figcaption svg {width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.listing :focus-visible {outline:2px solid var(--type);outline-offset:-2px}
+.listing pre {
+ margin:0;padding:15px 0;max-width:100%;overflow:auto;white-space:normal;
+ font:16px/1.75 var(--mono);font-variant-ligatures:none;tab-size:4;
+ scrollbar-color:var(--rule) var(--surface);overscroll-behavior-x:contain;letter-spacing:0;
+ text-autospace:no-autospace;line-break:auto;
+}
+.listing pre>code {display:block;padding:0;color:inherit;background:transparent;white-space:normal;width:max-content;min-width:100%;font:inherit}
+.source-line {display:grid;grid-template-columns:4.5em minmax(0,1fr);background:var(--surface)}
+.source-line:hover {background:var(--hover)}
+.source-line.marked {background:var(--mark)}
+.listing .gutter {
+ display:block;align-self:stretch;position:sticky;left:0;z-index:1;
+ text-align:right;user-select:none;color:var(--muted);background:inherit;
+ border-right:1px solid var(--rule);padding-right:1.1em;margin-right:1em;
+}
+.listing .gutter:before {content:attr(data-number);display:block;font-size:.84em;line-height:28px;position:absolute;right:1em;top:0}
+.source-line.marked .gutter,.listing .gutter:hover {color:var(--macro);box-shadow:inset 3px 0 currentColor}
+.source-text {grid-column:2;white-space:pre;min-height:1.75em;padding-right:1.5em;overflow-wrap:normal;word-break:normal}
+.listing.wrap pre>code {width:100%}
+.listing.wrap .source-text {white-space:pre-wrap;overflow-wrap:anywhere;padding-left:2ch;text-indent:-2ch}
+.listing ::selection {background:var(--selected);color:var(--base)}
+.listing .tok-muted {color:var(--muted)}
+.listing .tok-keyword {color:var(--keyword)}
+.listing .tok-type {color:var(--type)}
+.listing .tok-function {color:var(--function)}
+.listing .tok-string {color:var(--string)}
+.listing .tok-number {color:var(--number)}
+.listing .tok-macro {color:var(--macro)}
+.listing .tok-operator {color:var(--operator)}
+.listing .tok-punct {color:var(--punct)}
+@media(max-width:760px){
+ .listing figcaption {gap:6px;padding:3px 6px 3px 12px;font-size:13px}
+ .listing .total,.listing .soft-wrap span {display:none}
+ .listing figcaption button {min-height:42px;padding:6px}
+ .listing pre {font-size:14px}
+ .source-line {grid-template-columns:3.4em minmax(0,1fr)}
+ .listing .gutter {margin-right:.65em}
+ .listing .gutter:before {line-height:24.5px;right:.7em}
+ .source-text {padding-right:.8em}
+}
+@media(max-width:380px){
+ .listing figcaption {flex-wrap:wrap}
+}

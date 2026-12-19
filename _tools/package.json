@@ -1,0 +1,8 @@
+{
+  "name":"dsgh-highlight",
+  "private":true,
+  "type":"module",
+  "engines":{"node":">=22"},
+  "scripts":{"test":"node --test test.mjs","build":"node build.mjs"},
+  "dependencies":{"shiki":"4.6.1","parse5":"8.0.0"}
+}
