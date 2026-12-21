@@ -15,7 +15,7 @@
     {% include head.html %}
     {% seo %}
 </head>
-<body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
+<body class="ink{% if page.body_class %} {{ page.body_class }}{% endif %}">
     {% include nav.html %}
     <div class="page-container{% if page.layout %} page-container--{{ page.layout }}{% endif %}">
         {{ content }}
@@ -25,5 +25,6 @@
             <a href="https://github.com/dsghbc">GitHub</a>
         </footer>
     </div>
+    <script defer src="{{ '/assets/ink/prose.js' | relative_url }}"></script>
 </body>
 </html>

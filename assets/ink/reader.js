@@ -117,18 +117,4 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   }, { threshold: .9 })
   arrival.observe(tree)
 }
-
-for (const heading of headings) {
-  const first = heading.firstChild
-  if (first?.nodeType !== Node.TEXT_NODE) continue
-  const number = first.data.match(/^\d{1,2}(?= )/)
-  if (!number) continue
-  first.deleteData(0, number[0].length + 1)
-  heading.insertAdjacentHTML('afterbegin','<span class="num">'+number[0]+'<img src="/assets/ink/circle.svg" alt=""></span>')
-}
-for (const link of article.querySelectorAll('a[href^="http"]')) {
-  if (link.origin !== location.origin && !link.querySelector('img,svg') && link.textContent.trim()) {
-    link.insertAdjacentHTML('beforeend','<img class="sketch" src="/assets/ink/external.svg" alt="">')
-  }
-}
 })()
