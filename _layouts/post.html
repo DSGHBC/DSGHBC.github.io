@@ -1,96 +1,61 @@
-<!DOCTYPE html>
-<html lang="zh-cn">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>
-        (function(){var t=localStorage.getItem('theme');t=t||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();
-    </script>
-    <link rel="stylesheet" type="text/css" href="/assets/css/main.css">
-    <link rel="stylesheet" href="/assets/css/layouts/page.css">
-    <script src="/assets/js/layouts/post.js" defer></script>
-    <link rel="stylesheet" type="text/css" href="/assets/css/blockquote.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    {% include head.html %}
-    {% seo %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+  </script>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  {% include head.html %}
+  <link rel="stylesheet" href="/assets/ink/ink.css">
+  <link rel="stylesheet" href="/assets/ink/reader.css">
+  <script defer src="/assets/ink/reader.js"></script>
+  {% seo %}
 </head>
-<body>
-    {% include nav.html %}
-    <div class="post-layout" id="postLayout">
-
-        <!-- 左侧文章列表浮窗 -->
-        <aside class="post-sidebar folded" id="leftSide">
-            <div class="sidebar-head">
-                <span>文章</span>
-                <button class="sidebar-close" onclick="foldLeft()" title="收起" aria-label="收起文章列表">
-                    <i class="fa fa-times"></i>
-                </button>
-            </div>
-            <ul class="post-list">
-                {% for post in site.posts %}
-                <li class="post-item {% if post.title == page.title %}active{% endif %}">
-                    <a href="{{ post.url }}" title="{{ post.title }}">
-                        <span class="item-title">{{ post.title }}</span>
-                        <span class="item-date">{{ post.date | date: "%Y-%m-%d" }}</span>
-                    </a>
-                </li>
-                {% endfor %}
-            </ul>
-        </aside>
-
-        <!-- 左侧浮动展开钮（侧栏折叠后出现） -->
-        <button class="float-btn float-btn--left show" id="leftBtn" onclick="foldLeft()" title="展开文章列表" aria-label="展开文章列表" aria-expanded="false">
-            <i class="fa fa-list-ul"></i>
-        </button>
-
-        <main class="post-main">
-            {% assign words = content | strip_html | size %}
-            {% assign minutes = words | divided_by: 400 %}
-            {% if minutes < 1 %}{% assign minutes = 1 %}{% endif %}
-            <div class="post-header">
-                <h1>{{ page.title }}</h1>
-                <p class="post-meta">
-                    <span class="post-date">{{ page.date | date: "%Y年%m月%d日" }}</span>
-                    <span class="post-time">约 {{ minutes }} 分钟</span>
-                </p>
-                {% include post/taxonomy.html %}
-                <hr>
-            </div>
-            <div class="post-body" id="content">
-                {{ content }}
-            </div>
-            <nav class="post-nav">
-                <span class="post-nav-prev">
-                    {%- if page.previous -%}
-                    <a href="{{ page.previous.url }}">← {{ page.previous.title }}</a>
-                    {%- endif -%}
-                </span>
-                <span class="post-nav-next">
-                    {%- if page.next -%}
-                    <a href="{{ page.next.url }}">{{ page.next.title }} →</a>
-                    {%- endif -%}
-                </span>
-            </nav>
-        </main>
-
-        <!-- 右侧浮动展开钮（目录折叠后出现） -->
-        <button class="float-btn float-btn--right show" id="rightBtn" onclick="foldRight()" title="展开目录" aria-label="展开文章目录" aria-expanded="false">
-            <i class="fa fa-indent"></i>
-        </button>
-
-        <!-- 右侧目录浮窗 -->
-        <aside class="post-toc folded" id="rightToc">
-            <div class="sidebar-head">
-                <span>目录</span>
-                <button class="sidebar-close" onclick="foldRight()" title="收起" aria-label="收起文章目录">
-                    <i class="fa fa-times"></i>
-                </button>
-            </div>
-            <ul id="tocList"></ul>
-        </aside>
-
-        <button class="post-overlay" id="postOverlay" type="button" aria-label="关闭侧栏"></button>
-
+<body class="ink" id="top">
+  {% include nav.html %}
+  <progress aria-label="阅读进度" max="1" value="0"></progress>
+  <main class="reader block">
+    <aside>
+      <a href="/blog"><img class="sketch" src="/assets/ink/back.svg" alt="">文章目录</a>
+      <details id="chapters" hidden>
+        <summary>章节导航<img class="sketch" src="/assets/ink/chevron.svg" alt=""></summary>
+        <div id="toc"></div>
+      </details>
+    </aside>
+    <div class="text">
+      {% assign minutes = content | strip_html | size | divided_by: 400 | at_least: 1 %}
+      <div class="caption">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+        <span>约 {{ minutes }} 分钟</span>
+        {% include post/taxonomy.html %}
+      </div>
+      <h1>{{ page.title | escape }}<img class="rule" src="/assets/ink/rule.svg" alt=""><img class="drawing" src="/assets/ink/pen.svg" alt=""></h1>
+      <article id="content">{{ content }}</article>
+      <footer class="next" id="closing" aria-label="文章导航">
+        <div class="previous">
+          {% if page.previous %}
+          <a href="{{ page.previous.url | relative_url }}" data-label="上一篇" aria-label="上一篇，{{ page.previous.title | escape }}">
+            <img class="tool-icon" src="/assets/ink/back.svg" alt=""><span>{{ page.previous.title | escape }}</span>
+          </a>
+          {% endif %}
+        </div>
+        <a class="back-top" href="#top" aria-label="回到顶部" title="回到顶部">
+          <img src="/assets/images/logo-mark.svg" alt="" width="48" height="50">
+          <img class="lit" src="/assets/images/logo-mark.svg" alt="" width="48" height="50">
+        </a>
+        <div class="following">
+          {% if page.next %}
+          <a href="{{ page.next.url | relative_url }}" data-label="下一篇" aria-label="下一篇，{{ page.next.title | escape }}">
+            <img class="tool-icon" src="/assets/ink/back.svg" alt=""><span>{{ page.next.title | escape }}</span>
+          </a>
+          {% endif %}
+        </div>
+      </footer>
     </div>
+  </main>
 </body>
 </html>
